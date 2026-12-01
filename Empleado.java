@@ -1,10 +1,10 @@
 public abstract class Empleado {
     // CREAMOS LOS ATRIBUTOS PROTEGIDOS
     private static int contador = 0;
-    private String idEmpleado;
-    private String nombre;
-    private double tarifaHora;
-    private boolean disponible;
+    protected String idEmpleado;
+    protected String nombre;
+    protected double tarifaHora;
+    protected boolean disponible;
 
     // AÑADIMOS EL CONSTRUCTOR COMPLETO
     public Empleado(String newNombre, double newTarifaHora, boolean newDisponible) {
@@ -40,7 +40,7 @@ public abstract class Empleado {
         this.tarifaHora = tarifaHora;
     }
 
-    public boolean getDisponible() {
+    public boolean isDisponible() {
         return disponible;
     }
 
@@ -53,5 +53,7 @@ public abstract class Empleado {
         return horas * tarifaHora;
     }
 
-    public abstract void MostrarFicha();
+    public abstract void mostrarFicha();
+
+    public abstract boolean puedeAsignarseAProyecto(int proyectosActuales);
 }

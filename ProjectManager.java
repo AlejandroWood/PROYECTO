@@ -78,7 +78,7 @@ public class ProjectManager extends Empleado {
             nombres.add(p.getNombreProyecto());
         }
         System.out.println("[" + idEmpleado + "] " + nombre + " (PM) | " + tarifaHora
-                + "€/h + " + plusGestion + "€ gestión | Proyectos liderados ("
+                + " euros/h + " + plusGestion + " euros gestión | Proyectos liderados ("
                 + listaProyectosLiderados.size() + "): " + nombres);
     }
 }

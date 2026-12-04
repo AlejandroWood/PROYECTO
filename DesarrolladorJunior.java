@@ -45,7 +45,7 @@ public class DesarrolladorJunior extends Empleado {
                 : "Sin proyecto asignado";
 
         System.out.println("[" + idEmpleado + "] " + nombre + " (Desarrollador Junior)");
-        System.out.println("  Tarifa/h: " + tarifaHora + "€ | Disponible: " + disponible);
+        System.out.println("  Tarifa/h: " + tarifaHora + " euros | Disponible: " + disponible);
         System.out.println("  Tutor: " + nombreTutor + " | Proyecto activo: " + nombreProyecto);
     }
 }

@@ -50,6 +50,6 @@ public class DesarrolladorSenior extends Empleado {
             nombres.add(p.getNombreProyecto());
         }
         System.out.println("[" + idEmpleado + "] " + nombre + " (Senior) | " + tarifaHora
-                + "€/h + " + plusEspecialidad + "€ plus | Proyectos (" + listaProyectos.size() + "): " + nombres);
+                + " euros/h + " + plusEspecialidad + " euros plus | Proyectos (" + listaProyectos.size() + "): " + nombres);
     }
 }

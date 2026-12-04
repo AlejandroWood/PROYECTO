@@ -153,7 +153,7 @@ public class ProyectoSoftware {
         System.out.println("PROYECTO: " + nombreProyecto);
         if (managerResponsable != null) {
             System.out.println("MANAGER: " + managerResponsable.getNombre()
-                    + " (PM) | Plus Gestión: +" + String.format("%.2f", managerResponsable.getPlusGestion()) + "€");
+                    + " (PM) | Plus Gestión: +" + String.format("%.2f", managerResponsable.getPlusGestion()) + " euros");
         }
         System.out.println("CLIENTE: " + cliente);
         System.out.println("ESTADO: " + calcularProgreso() + "% Completado");
@@ -162,7 +162,7 @@ public class ProyectoSoftware {
         if (managerResponsable != null) {
             System.out.println("  [" + managerResponsable.getIdEmpleado() + "] "
                     + managerResponsable.getNombre() + " (Project Manager) | "
-                    + managerResponsable.getTarifaHora() + "€/h | Proyectos: "
+                    + managerResponsable.getTarifaHora() + " euros/h | Proyectos: "
                     + managerResponsable.getListaProyectosLiderados().size());
         }
 
@@ -170,12 +170,12 @@ public class ProyectoSoftware {
             if (emp instanceof DesarrolladorSenior) {
                 DesarrolladorSenior ds = (DesarrolladorSenior) emp;
                 System.out.println("  [" + ds.getIdEmpleado() + "] " + ds.getNombre()
-                        + " (Dev Senior) | " + ds.getTarifaHora() + "€/h | Proyectos: "
+                        + " (Dev Senior) | " + ds.getTarifaHora() + " euros/h | Proyectos: "
                         + ds.getListaProyectos().size());
             } else if (emp instanceof DesarrolladorJunior) {
                 DesarrolladorJunior dj = (DesarrolladorJunior) emp;
                 System.out.println("  [" + dj.getIdEmpleado() + "] " + dj.getNombre()
-                        + " (Dev Junior) | " + dj.getTarifaHora() + "€/h | Proyectos: 1 (MAX)");
+                        + " (Dev Junior) | " + dj.getTarifaHora() + " euros/h | Proyectos: 1 (MAX)");
             }
         }
 
@@ -194,9 +194,9 @@ public class ProyectoSoftware {
         }
 
         System.out.println("RESUMEN FINANCIERO:");
-        System.out.println("  Coste Acumulado: " + String.format("%.2f", costeAcumulado) + " €");
+        System.out.println("  Coste Acumulado: " + String.format("%.2f", costeAcumulado) + " euros");
         System.out.println("  Presupuesto Máx: " + String.format("%.2f", presupuestoMaximo)
-                + " € (Margen restante: " + String.format("%.2f", margenRestante) + " €)");
+                + " euros (Margen restante: " + String.format("%.2f", margenRestante) + " euros)");
         System.out.println("==========================================");
     }
 }

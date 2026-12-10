@@ -1,59 +1,48 @@
 public class Main {
 
     public static void main(String[] args) {
-        // 1. Crear ProjectManager y DesarrolladorSenior (IDs autoincrementales: EMP-01, EMP-02...)
+        // 1. Instanciar 1 ProjectManager, 1 DesarrolladorSenior y 2 DesarrolladorJunior
         ProjectManager pm = new ProjectManager("Laura Gómez", 40.0, true, 12.0);
         DesarrolladorSenior senior = new DesarrolladorSenior("Carlos Ruiz", 32.0, true, 8.0);
-
-        // 2. Crear dos DesarrolladorJunior: uno con tutor DesarrolladorSenior y otro con String
         DesarrolladorJunior junior1 = new DesarrolladorJunior("Sofía Martín", 18.0, true, senior);
         DesarrolladorJunior junior2 = new DesarrolladorJunior("Diego Pérez", 18.0, true, "Elena Navarro");
 
-        // 3. Crear dos proyectos de software
-        ProyectoSoftware proyecto1 = new ProyectoSoftware("Gestor de Inventario", "TecnoSur", 5000.0, pm);
-        ProyectoSoftware proyecto2 = new ProyectoSoftware("Portal Clientes", "FinanCorp", 3000.0, pm);
+        // 2. Crear 2 instancias de ProyectoSoftware ("Proyecto Alfa" y "Proyecto Beta")
+        ProyectoSoftware proyectoAlfa = new ProyectoSoftware("Proyecto Alfa", "TecnoSur", 5000.0, pm);
+        ProyectoSoftware proyectoBeta = new ProyectoSoftware("Proyecto Beta", "FinanCorp", 3000.0, pm);
 
-        // Registrar proyecto liderado en el PM
-        pm.aprobarProyectoLiderado(proyecto1);
+        // 3. Asignar el ProjectManager y el DesarrolladorSenior a ambos proyectos
+        System.out.println("--- Asignando PM y Senior a Proyecto Alfa y Proyecto Beta ---");
+        proyectoAlfa.agreagarEmpleado(pm);
+        proyectoAlfa.agreagarEmpleado(senior);
+        proyectoBeta.agreagarEmpleado(pm);
+        proyectoBeta.agreagarEmpleado(senior);
 
-        // 4. Asignar empleados al proyecto1
-        System.out.println("--- Asignaciones a Proyecto 1 ---");
-        proyecto1.agreagarEmpleado(junior1); // Debe funcionar (0 proyectos previos)
-        proyecto1.agreagarEmpleado(junior2); // Debe funcionar (0 proyectos previos)
-        proyecto1.agreagarEmpleado(senior);  // Debe funcionar
+        // 4. Asignar el primer DesarrolladorJunior al "Proyecto Alfa"
+        System.out.println("\n--- Asignando Junior 1 a Proyecto Alfa ---");
+        proyectoAlfa.agreagarEmpleado(junior1);
+        proyectoAlfa.agreagarEmpleado(junior2);
 
-        // Intentar asignar a junior1 a un segundo proyecto sin desvincularlo (debe rechazarse)
-        System.out.println("\n--- Intento de asignar Junior 1 a Proyecto 2 ---");
-        proyecto2.agreagarEmpleado(junior1);
+        // 5. Intento de infracción: asignar el mismo Junior 1 a "Proyecto Beta"
+        System.out.println("\n--- Intento de infracción con Junior 1 en Proyecto Beta ---");
+        proyectoBeta.agreagarEmpleado(junior1);
 
-        // Asignar al senior al proyecto2 (sí puede por asignación múltiple)
-        System.out.println("\n--- Asignación de Senior a Proyecto 2 ---");
-        proyecto2.agreagarEmpleado(senior);
-
-        // 5. Crear tareas, asignar empleados, imputar horas y finalizar una
+        // Tareas y costes de prueba para darle datos a los informes
         Tarea tarea1 = new Tarea("Diseño de base de datos", 10);
         Tarea tarea2 = new Tarea("API de autenticación", 16);
-
-        tarea1.asignarEmpleado(junior1); // Tarifa 18.0/h
+        tarea1.asignarEmpleado(junior1);
         tarea1.imputarHoras(8);
         tarea1.setEstado(EstadoTarea.FINALIZADA);
-
-        tarea2.asignarEmpleado(senior);  // Tarifa 32.0 + 8.0 = 40.0/h (polimorfismo)
+        tarea2.asignarEmpleado(senior);
         tarea2.imputarHoras(10);
+        proyectoAlfa.agreagarTarea(tarea1);
+        proyectoAlfa.agreagarTarea(tarea2);
 
-        proyecto1.agreagarTarea(tarea1);
-        proyecto1.agreagarTarea(tarea2);
+        // 6. Invocar generarInforme() en ambos proyectos
+        System.out.println("\n--- Informe Proyecto Alfa ---");
+        proyectoAlfa.generarInforme();
 
-        // 6. Comprobar fichas, costes, progreso, presupuesto y riesgo
-        System.out.println("\n--- Fichas de empleados ---");
-        pm.mostrarFicha();
-        senior.mostrarFicha();
-        junior1.mostrarFicha();
-        junior2.mostrarFicha();
-
-        System.out.println("\n--- Estado y gestión de Proyecto 1 ---");
-        proyecto1.generarInforme();
-        System.out.println("¿Presupuesto aprobado?: " + pm.aprobarPresupuesto(proyecto1));
-        System.out.println("Nivel de riesgo: " + pm.evaluarRiesgoProyecto(proyecto1));
+        System.out.println("\n--- Informe Proyecto Beta ---");
+        proyectoBeta.generarInforme();
     }
 }

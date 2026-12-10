@@ -1,18 +1,45 @@
 public class Tarea {
+
+    private static int contadorTareas = 0;
+
     private String codigo;
+
     private String descripcion;
+
     private int horasEstimadas;
+
     private int horasReales;
+
     private EstadoTarea estado;
+
     private Empleado empleadoAsignado;
 
-    public Tarea(String codigo, String descripcion, int horasEstimadas) {
-        this.codigo = codigo;
+    public Tarea(String descripcion, int horasEstimadas) {
+        contadorTareas++;
+        this.codigo = String.format("T-%02d", contadorTareas);
         this.descripcion = descripcion;
         this.horasEstimadas = horasEstimadas;
         this.horasReales = 0;
         this.estado = EstadoTarea.PENDIENTE;
         this.empleadoAsignado = null;
+    }
+
+    public void imputarHoras(int horas) {
+        this.horasReales += horas;
+        if (this.estado == EstadoTarea.PENDIENTE) {
+            this.estado = EstadoTarea.EN_PROCESO;
+        }
+    }
+
+    public void asignarEmpleado(Empleado empleado) {
+        this.empleadoAsignado = empleado;
+    }
+
+    public double calcularCosteTarea() {
+        if (this.empleadoAsignado == null) {
+            return 0.0d;
+        }
+        return this.empleadoAsignado.calcularCosteJornada(this.horasReales);
     }
 
     public String getCodigo() {
@@ -59,23 +86,7 @@ public class Tarea {
         return empleadoAsignado;
     }
 
-    public void asignarEmpleado(Empleado emp) {
-        this.empleadoAsignado = emp;
-    }
-
-    public void imputarHoras(int horas) {
-        if (horas > 0) {
-            this.horasReales += horas;
-            if (this.estado == EstadoTarea.PENDIENTE) {
-                this.estado = EstadoTarea.EN_PROCESO;
-            }
-        }
-    }
-
-    public double calcularCosteTarea() {
-        if (empleadoAsignado == null || horasReales <= 0) {
-            return 0.0;
-        }
-        return empleadoAsignado.calcularCosteJornada(horasReales);
+    public void setEmpleadoAsignado(Empleado empleadoAsignado) {
+        this.empleadoAsignado = empleadoAsignado;
     }
 }

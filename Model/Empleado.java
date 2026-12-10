@@ -1,21 +1,31 @@
 public abstract class Empleado {
-    // CREAMOS LOS ATRIBUTOS PROTEGIDOS
-    private static int contador = 0;
+
+    private static int contadorEmpleados = 0;
+
     protected String idEmpleado;
+
     protected String nombre;
+
     protected double tarifaHora;
+
     protected boolean disponible;
 
-    // AÑADIMOS EL CONSTRUCTOR COMPLETO
-    public Empleado(String newNombre, double newTarifaHora, boolean newDisponible) {
-        contador++;
-        this.idEmpleado = String.format("EMP-%02d", contador);
-        this.nombre = newNombre;
-        this.tarifaHora = newTarifaHora;
-        this.disponible = newDisponible;
+    public Empleado(String nombre, double tarifaHora, boolean disponible) {
+        contadorEmpleados++;
+        this.idEmpleado = String.format("EMP-%02d", contadorEmpleados);
+        this.nombre = nombre;
+        this.tarifaHora = tarifaHora;
+        this.disponible = disponible;
     }
 
-    // AÑADIMOS LOS GETTERS Y SETTERS
+    public double calcularCosteJornada(int horas) {
+        return horas * this.tarifaHora;
+    }
+
+    public abstract void mostrarFicha();
+
+    public abstract boolean puedeAsignarseAProyecto(int proyectosActuales);
+
     public String getIdEmpleado() {
         return idEmpleado;
     }
@@ -47,13 +57,4 @@ public abstract class Empleado {
     public void setDisponible(boolean disponible) {
         this.disponible = disponible;
     }
-
-    // MÉTODOS
-    public double calcularCosteJornada(int horas) {
-        return horas * tarifaHora;
-    }
-
-    public abstract void mostrarFicha();
-
-    public abstract boolean puedeAsignarseAProyecto(int proyectosActuales);
 }
